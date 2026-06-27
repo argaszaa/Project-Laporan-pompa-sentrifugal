@@ -1,0 +1,218 @@
+/* ============================================
+CHARTS.CSS - Chart Containers & Layout
+============================================ */
+
+.charts-section {
+margin-bottom: var(--spacing-xl);
+}
+.charts-grid {
+display: grid;
+grid-template-columns: repeat(12, 1fr);
+gap: var(--spacing-md);
+}
+.chart-card {
+background: var(--color-bg-card);
+backdrop-filter: blur(20px);
+border: 1px solid var(--glass-border);
+border-radius: var(--radius-lg);
+overflow: hidden;
+transition: all var(--transition-normal);
+grid-column: span 6;
+}
+.chart-card.large {
+grid-column: span 12;
+}
+.chart-card:hover {
+border-color: var(--color-border-hover);
+box-shadow: var(--shadow-neon-blue);
+transform: translateY(-2px);
+}
+.chart-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: var(--spacing-md);
+border-bottom: 1px solid var(--glass-border);
+background: var(--color-bg-secondary);
+}
+.chart-title {
+display: flex;
+align-items: center;
+gap: var(--spacing-sm);
+font-size: 1.125rem;
+font-weight: 700;
+color: var(--color-text-primary);
+}
+.chart-title svg {
+width: 22px;
+height: 22px;
+color: var(--color-neon-green);
+}
+.chart-actions {
+display: flex;
+gap: 0.5rem;
+}
+.chart-container {
+padding: var(--spacing-md);
+position: relative;
+min-height: 350px;
+}
+.chart-card.large .chart-container {
+min-height: 450px;
+}
+.chart-container canvas {
+width: 100% !important;
+height: 100% !important;
+max-height: 500px;
+}
+.chart-legend {
+display: flex;
+justify-content: center;
+gap: var(--spacing-md);
+padding: var(--spacing-sm);
+flex-wrap: wrap;
+}
+.legend-item {
+display: flex;
+align-items: center;
+gap: 0.5rem;
+font-size: 0.875rem;
+color: var(--color-text-secondary);
+}
+.legend-color {
+width: 16px;
+height: 16px;
+border-radius: 3px;
+}
+.chart-tooltip {
+background: var(--color-bg-tertiary) !important;
+border: 1px solid var(--color-neon-blue) !important;
+border-radius: var(--radius-sm) !important;
+padding: 0.75rem !important;
+box-shadow: var(--shadow-neon-blue) !important;
+}
+.chart-loading {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+height: 100%;
+min-height: 300px;
+gap: var(--spacing-sm);
+}
+.chart-loading-spinner {
+width: 40px;
+height: 40px;
+border: 3px solid var(--color-border);
+border-top-color: var(--color-neon-blue);
+border-radius: 50%;
+animation: spin 1s linear infinite;
+}
+.chart-loading-text {
+font-size: 0.875rem;
+color: var(--color-text-secondary);
+}
+.chart-empty {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+height: 100%;
+min-height: 300px;
+gap: var(--spacing-sm);
+color: var(--color-text-tertiary);
+}
+.chart-empty svg {
+width: 64px;
+height: 64px;
+opacity: 0.3;
+}
+.chart-empty-text {
+font-size: 1rem;
+font-weight: 500;
+}
+.chart-annotation {
+position: absolute;
+background: var(--color-bg-tertiary);
+border: 1px solid var(--color-neon-green);
+border-radius: var(--radius-sm);
+padding: 0.5rem 0.75rem;
+font-size: 0.75rem;
+font-weight: 600;
+color: var(--color-neon-green);
+box-shadow: var(--shadow-neon-green);
+pointer-events: none;
+z-index: 10;
+}
+.bep-marker {
+position: absolute;
+width: 12px;
+height: 12px;
+background: var(--color-neon-green);
+border: 2px solid var(--color-text-primary);
+border-radius: 50%;
+box-shadow: 0 0 15px var(--color-neon-green);
+animation: pulse-marker 2s ease-in-out infinite;
+pointer-events: none;
+z-index: 10;
+}
+.chart-grid-line {
+stroke: var(--color-border);
+stroke-width: 1;
+stroke-dasharray: 5, 5;
+}
+.chart-axis-label {
+font-size: 0.75rem;
+fill: var(--color-text-secondary);
+font-weight: 500;
+}
+@media (max-width: 1200px) {
+.charts-grid {
+grid-template-columns: repeat(6, 1fr);
+}
+.chart-card {
+    grid-column: span 6;
+}
+
+.chart-card.large {
+    grid-column: span 6;
+}
+}
+@media (max-width: 768px) {
+.charts-grid {
+grid-template-columns: 1fr;
+}
+.chart-card,
+.chart-card.large {
+    grid-column: span 1;
+}
+
+.chart-container {
+    min-height: 280px;
+    padding: var(--spacing-sm);
+}
+
+.chart-header {
+    padding: var(--spacing-sm);
+}
+
+.chart-title {
+    font-size: 1rem;
+}
+
+.chart-title svg {
+    width: 18px;
+    height: 18px;
+}
+}
+@media print {
+.chart-card {
+break-inside: avoid;
+page-break-inside: avoid;
+border: 1px solid #000;
+}
+.chart-actions {
+    display: none;
+}
+}
+/* End of file */
